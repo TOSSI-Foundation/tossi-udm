@@ -13,7 +13,6 @@ Implements 3gpp 29.503 specification. Provides service to AUSF, AMF, SMF and
 consumes service from UDR. UDM supports SBI interface and any other network
 function can use the service.
 
-Compliance of the 5G Network functions can be found at [5G Compliance](https://docs.sd-core.opennetworking.org/main/overview/3gpp-compliance-5g.html)
 
 ## UDM flow diagram
 ![UDM Flow Diagram](/docs/images/README-UDM.png)
@@ -44,5 +43,4 @@ Check the official guide for installing root CA certificates on Ubuntu:
 
 ## Reach out to us through
 
-1. #sdcore-dev channel in [Aether Community Slack](https://aether5g-project.slack.com)
-2. Raise Github [issues](https://github.com/omec-project/udm/issues/new)
+Raise a GitHub issue in this repository.
