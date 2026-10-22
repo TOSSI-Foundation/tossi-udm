@@ -22,7 +22,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/omec-project/util/logger"
+	"github.com/Shiva-Marshall/Tossi-libs/util/logger"
 	"golang.org/x/crypto/curve25519"
 )
 

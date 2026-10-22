@@ -10,9 +10,9 @@ import (
 	"fmt"
 	"net/http"
 
-	"github.com/omec-project/openapi/v2/Nnrf_NFDiscovery"
-	"github.com/omec-project/openapi/v2/models"
-	nrfCache "github.com/omec-project/openapi/v2/nrfcache"
+	"github.com/Shiva-Marshall/Tossi-libs/openapi/Nnrf_NFDiscovery"
+	"github.com/Shiva-Marshall/Tossi-libs/openapi/models"
+	nrfCache "github.com/Shiva-Marshall/Tossi-libs/openapi/nrfcache"
 	udmContext "github.com/omec-project/udm/context"
 	"github.com/omec-project/udm/logger"
 	"github.com/omec-project/udm/util"
