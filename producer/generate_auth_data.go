@@ -16,15 +16,15 @@ import (
 	"reflect"
 	"strings"
 
-	"github.com/omec-project/openapi/v2/models"
-	"github.com/omec-project/openapi/v2/utils"
+	"github.com/Shiva-Marshall/Tossi-libs/openapi/models"
+	"github.com/Shiva-Marshall/Tossi-libs/openapi/utils"
 	udm_context "github.com/omec-project/udm/context"
 	"github.com/omec-project/udm/logger"
 	stats "github.com/omec-project/udm/metrics"
 	"github.com/omec-project/udm/suci"
-	"github.com/omec-project/util/httpwrapper"
-	"github.com/omec-project/util/milenage"
-	"github.com/omec-project/util/ueauth"
+	"github.com/Shiva-Marshall/Tossi-libs/util/httpwrapper"
+	"github.com/Shiva-Marshall/Tossi-libs/util/milenage"
+	"github.com/Shiva-Marshall/Tossi-libs/util/ueauth"
 )
 
 const (

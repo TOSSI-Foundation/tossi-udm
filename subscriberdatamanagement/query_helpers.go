@@ -5,7 +5,7 @@ package subscriberdatamanagement
 
 import (
 	"github.com/gin-gonic/gin"
-	"github.com/omec-project/util/httpwrapper"
+	"github.com/Shiva-Marshall/Tossi-libs/util/httpwrapper"
 )
 
 func setPlmnIDQuery(req *httpwrapper.Request, c *gin.Context) {

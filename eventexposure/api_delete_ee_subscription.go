@@ -23,7 +23,7 @@ import (
 	"github.com/gin-gonic/gin"
 	"github.com/omec-project/udm/logger"
 	"github.com/omec-project/udm/producer"
-	"github.com/omec-project/util/httpwrapper"
+	"github.com/Shiva-Marshall/Tossi-libs/util/httpwrapper"
 )
 
 // Delete /:ueIdentity/ee-subscriptions/:subscriptionId
