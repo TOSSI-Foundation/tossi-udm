@@ -17,9 +17,9 @@ import (
 	"github.com/Shiva-Marshall/Tossi-libs/openapi/Nnrf_NFDiscovery"
 	"github.com/Shiva-Marshall/Tossi-libs/openapi/models"
 	"github.com/Shiva-Marshall/Tossi-libs/openapi/utils"
+	"github.com/Shiva-Marshall/Tossi-libs/util/httpwrapper"
 	"github.com/omec-project/udm/consumer"
 	udmContext "github.com/omec-project/udm/context"
-	"github.com/Shiva-Marshall/Tossi-libs/util/httpwrapper"
 )
 
 // validKey is a 32-hex-char (128-bit) key used across auth key tests.

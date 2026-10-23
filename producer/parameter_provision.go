@@ -11,8 +11,8 @@ import (
 
 	"github.com/Shiva-Marshall/Tossi-libs/openapi/models"
 	"github.com/Shiva-Marshall/Tossi-libs/openapi/utils"
-	"github.com/omec-project/udm/logger"
 	"github.com/Shiva-Marshall/Tossi-libs/util/httpwrapper"
+	"github.com/omec-project/udm/logger"
 )
 
 func HandleUpdateRequest(request *httpwrapper.Request) *httpwrapper.Response {
