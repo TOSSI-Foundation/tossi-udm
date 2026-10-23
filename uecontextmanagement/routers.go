@@ -22,10 +22,10 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/gin-gonic/gin"
 	"github.com/Shiva-Marshall/Tossi-libs/openapi/utils"
-	"github.com/omec-project/udm/logger"
 	utilLogger "github.com/Shiva-Marshall/Tossi-libs/util/logger"
+	"github.com/gin-gonic/gin"
+	"github.com/omec-project/udm/logger"
 )
 
 const (
