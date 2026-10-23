@@ -18,9 +18,9 @@ import (
 
 	"github.com/Shiva-Marshall/Tossi-libs/openapi/Nnrf_NFDiscovery"
 	"github.com/Shiva-Marshall/Tossi-libs/openapi/models"
+	"github.com/Shiva-Marshall/Tossi-libs/util/idgenerator"
 	"github.com/omec-project/udm/logger"
 	"github.com/omec-project/udm/suci"
-	"github.com/Shiva-Marshall/Tossi-libs/util/idgenerator"
 )
 
 var udmContext UDMContext

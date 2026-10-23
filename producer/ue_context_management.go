@@ -15,12 +15,12 @@ import (
 	"github.com/Shiva-Marshall/Tossi-libs/openapi/Nudr_DR"
 	"github.com/Shiva-Marshall/Tossi-libs/openapi/models"
 	"github.com/Shiva-Marshall/Tossi-libs/openapi/utils"
+	"github.com/Shiva-Marshall/Tossi-libs/util/httpwrapper"
 	"github.com/omec-project/udm/consumer"
 	udmContext "github.com/omec-project/udm/context"
 	"github.com/omec-project/udm/logger"
 	stats "github.com/omec-project/udm/metrics"
 	"github.com/omec-project/udm/producer/callback"
-	"github.com/Shiva-Marshall/Tossi-libs/util/httpwrapper"
 )
 
 const (

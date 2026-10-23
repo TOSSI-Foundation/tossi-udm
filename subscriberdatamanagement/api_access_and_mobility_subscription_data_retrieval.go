@@ -21,12 +21,12 @@ package subscriberdatamanagement
 import (
 	"net/http"
 
-	"github.com/gin-gonic/gin"
 	"github.com/Shiva-Marshall/Tossi-libs/openapi"
 	"github.com/Shiva-Marshall/Tossi-libs/openapi/utils"
+	"github.com/Shiva-Marshall/Tossi-libs/util/httpwrapper"
+	"github.com/gin-gonic/gin"
 	"github.com/omec-project/udm/logger"
 	"github.com/omec-project/udm/producer"
-	"github.com/Shiva-Marshall/Tossi-libs/util/httpwrapper"
 )
 
 // Get /:supi/am-data
