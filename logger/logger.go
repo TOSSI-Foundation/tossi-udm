@@ -8,6 +8,7 @@
 package logger
 
 import (
+	tossilog "github.com/TOSSI-Foundation/Tossi-libs/util/logger"
 	"go.uber.org/zap"
 	"go.uber.org/zap/zapcore"
 )
@@ -36,29 +37,7 @@ var (
 
 func init() {
 	atomicLevel = zap.NewAtomicLevelAt(zap.InfoLevel)
-	config := zap.Config{
-		Level:            atomicLevel,
-		Development:      false,
-		Encoding:         "console",
-		EncoderConfig:    zap.NewProductionEncoderConfig(),
-		OutputPaths:      []string{"stdout"},
-		ErrorOutputPaths: []string{"stderr"},
-	}
-
-	config.EncoderConfig.TimeKey = "timestamp"
-	config.EncoderConfig.EncodeTime = zapcore.ISO8601TimeEncoder
-	config.EncoderConfig.LevelKey = "level"
-	config.EncoderConfig.EncodeLevel = zapcore.CapitalLevelEncoder
-	config.EncoderConfig.CallerKey = "caller"
-	config.EncoderConfig.EncodeCaller = zapcore.ShortCallerEncoder
-	config.EncoderConfig.MessageKey = "message"
-	config.EncoderConfig.StacktraceKey = ""
-
-	var err error
-	log, err = config.Build()
-	if err != nil {
-		panic(err)
-	}
+	log = tossilog.NewTossiLogger(atomicLevel)
 
 	AppLog = log.Sugar().With("component", "UDM", "category", "App")
 	InitLog = log.Sugar().With("component", "UDM", "category", "Init")
@@ -81,6 +60,6 @@ func init() {
 
 // SetLogLevel: set the log level (panic|fatal|error|warn|info|debug)
 func SetLogLevel(level zapcore.Level) {
-	InitLog.Infoln("set log level:", level)
+	InitLog.Infow("Log level set", "level", level)
 	atomicLevel.SetLevel(level)
 }

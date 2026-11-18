@@ -8,11 +8,12 @@ package consumer
 import (
 	"context"
 	"fmt"
+	tossilog "github.com/TOSSI-Foundation/Tossi-libs/util/logger"
 	"net/http"
 
-	"github.com/Shiva-Marshall/Tossi-libs/openapi/Nnrf_NFDiscovery"
-	"github.com/Shiva-Marshall/Tossi-libs/openapi/models"
-	nrfCache "github.com/Shiva-Marshall/Tossi-libs/openapi/nrfcache"
+	"github.com/TOSSI-Foundation/Tossi-libs/openapi/Nnrf_NFDiscovery"
+	"github.com/TOSSI-Foundation/Tossi-libs/openapi/models"
+	nrfCache "github.com/TOSSI-Foundation/Tossi-libs/openapi/nrfcache"
 	udmContext "github.com/omec-project/udm/context"
 	"github.com/omec-project/udm/logger"
 	"github.com/omec-project/udm/util"
@@ -95,7 +96,7 @@ func executeNfDiscoveryRequest(
 	if res != nil {
 		defer func() {
 			if bodyCloseErr := res.Body.Close(); bodyCloseErr != nil {
-				logger.ConsumerLog.Errorf("SearchNFInstances response body cannot close: %+v", bodyCloseErr)
+				logger.ConsumerLog.Errorw("SearchNFInstances response body cannot close", "error", bodyCloseErr)
 			}
 		}()
 	}
@@ -123,9 +124,9 @@ func executeNfDiscoveryRequest(
 
 			nrfSubData, problemDetails, err = CreateSubscription(nrfUri, *nrfSubscriptionData)
 			if problemDetails != nil {
-				logger.ConsumerLog.Errorf("SendCreateSubscription to NRF, Problem[%+v]", problemDetails)
+				logger.ConsumerLog.Errorw("SendCreateSubscription to NRF", "problem_details", tossilog.Text(problemDetails))
 			} else if err != nil {
-				logger.ConsumerLog.Errorf("SendCreateSubscription Error[%+v]", err)
+				logger.ConsumerLog.Errorw("SendCreateSubscription failed", "error", err)
 			} else if nrfSubData != nil {
 				udmSelf.NfStatusSubscriptions.Store(nfInstanceID, nrfSubData.GetSubscriptionId())
 			}
@@ -155,14 +156,14 @@ func SendNFInstancesUDR(id string, types int) string {
 	})
 	result, err := SendSearchNFInstances(self.NrfUri, targetNfType, requestNfType, configure)
 	if err != nil {
-		logger.Handlelog.Error(err.Error())
+		logger.Handlelog.Errorw("Send NF instances UDR failed", "error", err)
 	}
 	if self.EnableNrfCaching && (result == nil || len(result.NfInstances) == 0) {
 		client := Nnrf_NFDiscovery.NewAPIClient(Nnrf_NFDiscovery.NewConfiguration())
 		param := buildSearchNFInstancesRequest(context.Background(), client, targetNfType, requestNfType, configure)
 		directResult, directErr := SendNfDiscoveryToNrf(context.Background(), self.NrfUri, targetNfType, requestNfType, param)
 		if directErr != nil {
-			logger.Handlelog.Error(directErr.Error())
+			logger.Handlelog.Errorw("Send NF instances UDR failed", "error", directErr)
 		}
 		if directResult != nil {
 			result = directResult

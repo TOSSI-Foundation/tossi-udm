@@ -19,9 +19,9 @@ package subscriberdatamanagement
 import (
 	"net/http"
 
-	"github.com/Shiva-Marshall/Tossi-libs/openapi"
-	"github.com/Shiva-Marshall/Tossi-libs/openapi/utils"
-	"github.com/Shiva-Marshall/Tossi-libs/util/httpwrapper"
+	"github.com/TOSSI-Foundation/Tossi-libs/openapi"
+	"github.com/TOSSI-Foundation/Tossi-libs/openapi/utils"
+	"github.com/TOSSI-Foundation/Tossi-libs/util/httpwrapper"
 	"github.com/gin-gonic/gin"
 	"github.com/omec-project/udm/logger"
 	"github.com/omec-project/udm/producer"
@@ -30,7 +30,7 @@ import (
 // Delete /shared-data-subscriptions/:subscriptionId
 // unsubscribe from notifications for shared data
 func HTTPUnsubscribeForSharedData(c *gin.Context) {
-	logger.SdmLog.Infoln("Handle Delete /shared-data-subscriptions/:subscriptionId")
+	logger.SdmLog.Infow("Request received", "route", "DELETE /shared-data-subscriptions/:subscriptionId")
 	req := httpwrapper.NewRequest(c.Request, nil)
 	req.Params["subscriptionId"] = c.Params.ByName("subscriptionId")
 
@@ -41,7 +41,7 @@ func HTTPUnsubscribeForSharedData(c *gin.Context) {
 	}
 	responseBody, err := openapi.SetBody(rsp.Body, "application/json")
 	if err != nil {
-		logger.SdmLog.Errorln(err)
+		logger.SdmLog.Errorw("Unsubscribe for shared data failed", "error", err)
 		problemDetails := utils.ProblemDetailsSystemFailure(err.Error())
 		c.JSON(http.StatusInternalServerError, problemDetails)
 	} else {

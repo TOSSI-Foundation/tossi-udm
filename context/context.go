@@ -16,9 +16,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/Shiva-Marshall/Tossi-libs/openapi/Nnrf_NFDiscovery"
-	"github.com/Shiva-Marshall/Tossi-libs/openapi/models"
-	"github.com/Shiva-Marshall/Tossi-libs/util/idgenerator"
+	"github.com/TOSSI-Foundation/Tossi-libs/openapi/Nnrf_NFDiscovery"
+	"github.com/TOSSI-Foundation/Tossi-libs/openapi/models"
+	"github.com/TOSSI-Foundation/Tossi-libs/util/idgenerator"
 	"github.com/omec-project/udm/logger"
 	"github.com/omec-project/udm/suci"
 )
@@ -456,7 +456,7 @@ func (context *UDMContext) InitNFService(serviceName []string, version string) {
 	for index, nameString := range serviceName {
 		name, err := models.NewServiceNameFromValue(nameString)
 		if err != nil {
-			logger.CfgLog.Errorf("invalid service name: %s (not in the list of valid service names)", nameString)
+			logger.CfgLog.Errorw("Invalid service name (not in the list of valid service names)", "name_string", nameString)
 			continue
 		}
 		ipEndPoint := models.NewIpEndPoint()
