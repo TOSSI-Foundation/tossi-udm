@@ -6,13 +6,14 @@
 package producer
 
 import (
+	tossilog "github.com/TOSSI-Foundation/Tossi-libs/util/logger"
 	"net/http"
 	"strconv"
 	"strings"
 
-	"github.com/Shiva-Marshall/Tossi-libs/openapi/models"
-	"github.com/Shiva-Marshall/Tossi-libs/openapi/utils"
-	"github.com/Shiva-Marshall/Tossi-libs/util/httpwrapper"
+	"github.com/TOSSI-Foundation/Tossi-libs/openapi/models"
+	"github.com/TOSSI-Foundation/Tossi-libs/openapi/utils"
+	"github.com/TOSSI-Foundation/Tossi-libs/util/httpwrapper"
 	udm_context "github.com/omec-project/udm/context"
 	"github.com/omec-project/udm/logger"
 )
@@ -22,11 +23,10 @@ const (
 	prefixMsisdn     = "msisdn-"
 	prefixExtID      = "extid-"
 	prefixExtgroupID = "extgroupid-"
-	fmtPatchItem     = "patch item: %+v"
 )
 
 func HandleCreateEeSubscription(request *httpwrapper.Request) *httpwrapper.Response {
-	logger.EeLog.Infoln("Handle Create EE Subscription")
+	logger.EeLog.Infow("Create EE Subscription received")
 
 	eesubscription := request.Body.(models.EeSubscription)
 	ueIdentity := request.Params["ueIdentity"]
@@ -48,7 +48,7 @@ func CreateEeSubscriptionProcedure(ueIdentity string,
 ) (*models.CreatedEeSubscription, *models.ProblemDetails) {
 	udmSelf := udm_context.UDM_Self()
 
-	logger.EeLog.Debugf("udIdentity: %s", ueIdentity)
+	logger.EeLog.Debugw("UdIdentity", "ud_identity", ueIdentity)
 	switch {
 	// GPSI (MSISDN identifier) represents a single UE
 	case strings.HasPrefix(ueIdentity, prefixMsisdn):
@@ -143,15 +143,15 @@ func DeleteEeSubscriptionProcedure(ueIdentity string, subscriptionID string) {
 		})
 	}
 	if id, err := strconv.ParseInt(subscriptionID, 10, 64); err != nil {
-		logger.EeLog.Warnf("subscriptionID covert type error: %+v", err)
+		logger.EeLog.Warnw("Event exposure subscription ID is not a number", "error", err)
 	} else {
 		udmSelf.EeSubscriptionIDGenerator.FreeID(id)
 	}
 }
 
 func HandleUpdateEeSubscription(request *httpwrapper.Request) *httpwrapper.Response {
-	logger.EeLog.Infoln("Handle Update EE subscription")
-	logger.EeLog.Warnln("Update EE Subscription is not implemented")
+	logger.EeLog.Infow("Update EE subscription received")
+	logger.EeLog.Warnw("Not supported yet: event exposure subscription update")
 
 	patchList := request.Body.([]models.PatchItem)
 	ueIdentity := request.Params["ueIdentity"]
@@ -176,7 +176,7 @@ func applyPatchToUe(ue *udm_context.UdmUeContext, subscriptionID string, patchLi
 		return false
 	}
 	for _, patchItem := range patchList {
-		logger.EeLog.Debugf(fmtPatchItem, patchItem)
+		logger.EeLog.Debugw("Patch item", "patch_item", tossilog.Lazy(patchItem))
 		// TODO: patch the Eesubscription
 	}
 	return true

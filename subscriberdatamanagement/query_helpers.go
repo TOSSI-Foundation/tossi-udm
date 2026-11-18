@@ -4,7 +4,7 @@
 package subscriberdatamanagement
 
 import (
-	"github.com/Shiva-Marshall/Tossi-libs/util/httpwrapper"
+	"github.com/TOSSI-Foundation/Tossi-libs/util/httpwrapper"
 	"github.com/gin-gonic/gin"
 )
 

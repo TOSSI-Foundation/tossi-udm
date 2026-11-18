@@ -10,7 +10,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Shiva-Marshall/Tossi-libs/openapi/models"
+	"github.com/TOSSI-Foundation/Tossi-libs/openapi/models"
 	udmContext "github.com/omec-project/udm/context"
 	"github.com/omec-project/udm/factory"
 )

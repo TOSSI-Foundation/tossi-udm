@@ -18,9 +18,9 @@ package subscriberdatamanagement
 import (
 	"net/http"
 
-	"github.com/Shiva-Marshall/Tossi-libs/openapi"
-	"github.com/Shiva-Marshall/Tossi-libs/openapi/utils"
-	"github.com/Shiva-Marshall/Tossi-libs/util/httpwrapper"
+	"github.com/TOSSI-Foundation/Tossi-libs/openapi"
+	"github.com/TOSSI-Foundation/Tossi-libs/openapi/utils"
+	"github.com/TOSSI-Foundation/Tossi-libs/util/httpwrapper"
 	"github.com/gin-gonic/gin"
 	"github.com/omec-project/udm/logger"
 	"github.com/omec-project/udm/producer"
@@ -29,7 +29,7 @@ import (
 // Get /:supi/trace-data
 // retrieve a UE's Trace Configuration Data
 func HTTPGetTraceConfigData(c *gin.Context) {
-	logger.SdmLog.Infoln("Handle Get /:supi/trace-data")
+	logger.SdmLog.Infow("Request received", "route", "GET /:supi/trace-data")
 	req := httpwrapper.NewRequest(c.Request, nil)
 	req.Params["supi"] = c.Params.ByName("supi")
 	setPlmnIDQuery(req, c)
@@ -38,7 +38,7 @@ func HTTPGetTraceConfigData(c *gin.Context) {
 
 	responseBody, err := openapi.SetBody(rsp.Body, "application/json")
 	if err != nil {
-		logger.SdmLog.Errorln(err)
+		logger.SdmLog.Errorw("Get trace config data failed", "error", err)
 		problemDetails := utils.ProblemDetailsSystemFailure(err.Error())
 		c.JSON(http.StatusInternalServerError, problemDetails)
 	} else {

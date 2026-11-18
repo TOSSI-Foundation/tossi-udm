@@ -19,9 +19,9 @@ package subscriberdatamanagement
 import (
 	"net/http"
 
-	"github.com/Shiva-Marshall/Tossi-libs/openapi"
-	"github.com/Shiva-Marshall/Tossi-libs/openapi/utils"
-	"github.com/Shiva-Marshall/Tossi-libs/util/httpwrapper"
+	"github.com/TOSSI-Foundation/Tossi-libs/openapi"
+	"github.com/TOSSI-Foundation/Tossi-libs/openapi/utils"
+	"github.com/TOSSI-Foundation/Tossi-libs/util/httpwrapper"
 	"github.com/gin-gonic/gin"
 	"github.com/omec-project/udm/logger"
 	"github.com/omec-project/udm/producer"
@@ -30,7 +30,7 @@ import (
 // Get /:ueId/id-translation-result
 // retrieve a UE's SUPI or GPSI
 func HTTPGetSupiOrGpsi(c *gin.Context) {
-	logger.SdmLog.Infoln("Handle Get /:ueId/id-translation-result")
+	logger.SdmLog.Infow("Request received", "route", "GET /:ueId/id-translation-result")
 	req := httpwrapper.NewRequest(c.Request, nil)
 	req.Params["gpsi"] = c.Params.ByName("ueId")
 	req.Query.Set("supported-features", c.Query("supported-features"))
@@ -39,7 +39,7 @@ func HTTPGetSupiOrGpsi(c *gin.Context) {
 
 	responseBody, err := openapi.SetBody(rsp.Body, "application/json")
 	if err != nil {
-		logger.SdmLog.Errorln(err)
+		logger.SdmLog.Errorw("Get SUPI or GPSI failed", "error", err)
 		problemDetails := utils.ProblemDetailsSystemFailure(err.Error())
 		c.JSON(http.StatusInternalServerError, problemDetails)
 	} else {

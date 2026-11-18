@@ -13,10 +13,10 @@ import (
 	"net/http"
 	"strconv"
 
-	"github.com/Shiva-Marshall/Tossi-libs/openapi/Nudm_SDM"
-	"github.com/Shiva-Marshall/Tossi-libs/openapi/models"
-	"github.com/Shiva-Marshall/Tossi-libs/openapi/utils"
-	"github.com/Shiva-Marshall/Tossi-libs/util/httpwrapper"
+	"github.com/TOSSI-Foundation/Tossi-libs/openapi/Nudm_SDM"
+	"github.com/TOSSI-Foundation/Tossi-libs/openapi/models"
+	"github.com/TOSSI-Foundation/Tossi-libs/openapi/utils"
+	"github.com/TOSSI-Foundation/Tossi-libs/util/httpwrapper"
 	udm_context "github.com/omec-project/udm/context"
 	"github.com/omec-project/udm/logger"
 	stats "github.com/omec-project/udm/metrics"
@@ -37,7 +37,7 @@ func closeResponseBody(log *zap.SugaredLogger, res *http.Response, operation str
 	}
 
 	if rspCloseErr := res.Body.Close(); rspCloseErr != nil {
-		log.Errorf("%s response body cannot close: %+v", operation, rspCloseErr)
+		log.Errorw("Response body cannot close", "operation", operation, "error", rspCloseErr)
 	}
 }
 
@@ -50,11 +50,11 @@ func problemDetailsFromClientError(log *zap.SugaredLogger, res *http.Response, e
 	}
 
 	if res == nil || err.Error() != res.Status {
-		log.Errorln(err.Error())
+		log.Errorw("Problem details from client error failed", "error", err)
 		return problemDetails
 	}
 
-	log.Warnln(err)
+	log.Warnw("Problem details from client error failed", "error", err)
 	return problemDetails
 }
 
@@ -124,7 +124,7 @@ func subscriptionCreationProblemDetails(res *http.Response) *models.ProblemDetai
 }
 
 func HandleGetAmDataRequest(request *httpwrapper.Request) *httpwrapper.Response {
-	logger.SdmLog.Debugln("handle GetAmData")
+	logger.SdmLog.Debugw("Handle GetAmData")
 	supi := request.Params["supi"]
 	plmnID := request.Query.Get(queryPlmnID)
 	supportedFeatures := request.Query.Get(querySupportedFeatures)
@@ -158,7 +158,7 @@ func getAmDataProcedure(supi string, plmnID string, supportedFeatures string) (
 }
 
 func HandleGetIdTranslationResultRequest(request *httpwrapper.Request) *httpwrapper.Response {
-	logger.SdmLog.Debugln("handle GetIdTranslationResultRequest")
+	logger.SdmLog.Debugw("Handle GetIdTranslationResultRequest")
 	gpsi := request.Params["gpsi"]
 	response, problemDetails := getIdTranslationResultProcedure(gpsi)
 	return responseWithProblemDetails("get", "id-translation-result", response, problemDetails)
@@ -197,7 +197,7 @@ func getIdTranslationResultProcedure(gpsi string) (response *models.IdTranslatio
 }
 
 func HandleGetSupiRequest(request *httpwrapper.Request) *httpwrapper.Response {
-	logger.SdmLog.Debugln("handle GetSupiRequest")
+	logger.SdmLog.Debugw("Handle GetSupiRequest")
 	supi := request.Params["supi"]
 	plmnID := request.Query.Get(queryPlmnID)
 	supportedFeatures := request.Query.Get(querySupportedFeatures)
@@ -348,7 +348,7 @@ func getSupiProcedure(supi string, plmnID string, supportedFeatures string) (
 }
 
 func HandleGetSharedDataRequest(request *httpwrapper.Request) *httpwrapper.Response {
-	logger.SdmLog.Debugln("handle GetSharedData")
+	logger.SdmLog.Debugw("Handle GetSharedData")
 	sharedDataIds := request.Query["sharedDataIds"]
 	supportedFeatures := request.Query.Get(querySupportedFeatures)
 	response, problemDetails := getSharedDataProcedure(sharedDataIds, supportedFeatures)
@@ -382,7 +382,7 @@ func getSharedDataProcedure(sharedDataIds []string, supportedFeatures string) (
 }
 
 func HandleGetSmDataRequest(request *httpwrapper.Request) *httpwrapper.Response {
-	logger.SdmLog.Debugln("handle GetSmData")
+	logger.SdmLog.Debugw("Handle GetSmData")
 	supi := request.Params["supi"]
 	plmnID := request.Query.Get(queryPlmnID)
 	dnn := request.Query.Get("dnn")
@@ -422,7 +422,7 @@ func HandleGetSmDataRequest(request *httpwrapper.Request) *httpwrapper.Response 
 func getSmDataProcedure(supi, plmnID, dnn, snssai, supportedFeatures string) (
 	response any, problemDetails *models.ProblemDetails,
 ) {
-	logger.SdmLog.Debugf("getSmDataProcedure: SUPI[%s] PLMNID[%s] DNN[%s] SNssai[%s]", supi, plmnID, dnn, snssai)
+	logger.SdmLog.Debugw("GetSmDataProcedure PLMNID DNN SNssai", "supi", supi, "plmn", plmnID, "dnn", dnn, "slice", snssai)
 
 	clientAPI, err := createUDMClientToUDR(supi)
 	if err != nil {
@@ -432,7 +432,7 @@ func getSmDataProcedure(supi, plmnID, dnn, snssai, supportedFeatures string) (
 	var snssaiJson models.Snssai
 	err = json.Unmarshal([]byte(snssai), &snssaiJson)
 	if err != nil {
-		logger.SdmLog.Errorf("error unmarshaling JSON: %v", err)
+		logger.SdmLog.Errorw("Error unmarshaling JSON", "json", err)
 		return nil, utils.ProblemDetailsMalformedRequestSyntax(err.Error())
 	}
 
@@ -445,7 +445,7 @@ func getSmDataProcedure(supi, plmnID, dnn, snssai, supportedFeatures string) (
 	if err != nil && res != nil && res.StatusCode == http.StatusOK {
 		rawBody, bodyErr := io.ReadAll(res.Body)
 		if bodyErr != nil {
-			logger.SdmLog.Warnln(bodyErr)
+			logger.SdmLog.Warnw("Get SM data procedure failed", "error", bodyErr)
 		} else {
 			res.Body = io.NopCloser(bytes.NewBuffer(rawBody))
 			var individualSmSubsData []models.SessionManagementSubscriptionData
@@ -454,7 +454,7 @@ func getSmDataProcedure(supi, plmnID, dnn, snssai, supportedFeatures string) (
 				sessionManagementSubscriptionDataResp = &fallbackResponse
 				err = nil
 			} else {
-				logger.SdmLog.Warnln(unmarshalErr)
+				logger.SdmLog.Warnw("Get SM data procedure failed", "error", unmarshalErr)
 			}
 		}
 	}
@@ -504,7 +504,7 @@ func getSmDataProcedure(supi, plmnID, dnn, snssai, supportedFeatures string) (
 }
 
 func HandleGetNssaiRequest(request *httpwrapper.Request) *httpwrapper.Response {
-	logger.SdmLog.Debugln("handle GetNssai")
+	logger.SdmLog.Debugw("Handle GetNssai")
 	supi := request.Params["supi"]
 	plmnID := request.Query.Get(queryPlmnID)
 	supportedFeatures := request.Query.Get(querySupportedFeatures)
@@ -544,7 +544,7 @@ func getNssaiProcedure(supi string, plmnID string, supportedFeatures string) (
 }
 
 func HandleGetSmfSelectDataRequest(request *httpwrapper.Request) *httpwrapper.Response {
-	logger.SdmLog.Debugln("handle GetSmfSelectData")
+	logger.SdmLog.Debugw("Handle GetSmfSelectData")
 	supi := request.Params["supi"]
 	plmnID := request.Query.Get(queryPlmnID)
 	supportedFeatures := request.Query.Get(querySupportedFeatures)
@@ -578,7 +578,7 @@ func getSmfSelectDataProcedure(supi string, plmnID string, supportedFeatures str
 }
 
 func HandleSubscribeToSharedDataRequest(request *httpwrapper.Request) *httpwrapper.Response {
-	logger.SdmLog.Debugln("handle SubscribeToSharedData")
+	logger.SdmLog.Debugw("Handle SubscribeToSharedData")
 	sdmSubscription := request.Body.(models.SdmSubscription)
 	header, response, problemDetails := subscribeToSharedDataProcedure(&sdmSubscription)
 	return createResponseWithProblemDetails(metricSharedDataSubs, header, response, problemDetails)
@@ -611,7 +611,7 @@ func subscribeToSharedDataProcedure(sdmSubscription *models.SdmSubscription) (
 }
 
 func HandleSubscribeRequest(request *httpwrapper.Request) *httpwrapper.Response {
-	logger.SdmLog.Debugln("handle Subscribe")
+	logger.SdmLog.Debugw("Handle Subscribe")
 	sdmSubscription := request.Body.(models.SdmSubscription)
 	ueId := request.Params["ueId"]
 	header, response, problemDetails := subscribeProcedure(&sdmSubscription, ueId)
@@ -647,7 +647,7 @@ func subscribeProcedure(sdmSubscription *models.SdmSubscription, ueId string) (
 }
 
 func HandleUnsubscribeForSharedDataRequest(request *httpwrapper.Request) *httpwrapper.Response {
-	logger.SdmLog.Debugln("handle UnsubscribeForSharedData")
+	logger.SdmLog.Debugw("Handle UnsubscribeForSharedData")
 	subscriptionID := request.Params["subscriptionId"]
 	problemDetails := unsubscribeForSharedDataProcedure(subscriptionID)
 	return deleteResponseWithProblemDetails(metricSharedDataSubs, problemDetails)
@@ -673,7 +673,7 @@ func unsubscribeForSharedDataProcedure(subscriptionID string) *models.ProblemDet
 }
 
 func HandleUnsubscribeRequest(request *httpwrapper.Request) *httpwrapper.Response {
-	logger.SdmLog.Debugln("handle Unsubscribe")
+	logger.SdmLog.Debugw("Handle Unsubscribe")
 	ueId := request.Params["ueId"]
 	subscriptionID := request.Params["subscriptionId"]
 	problemDetails := unsubscribeProcedure(ueId, subscriptionID)
@@ -701,7 +701,7 @@ func unsubscribeProcedure(ueId string, subscriptionID string) *models.ProblemDet
 }
 
 func HandleModifyRequest(request *httpwrapper.Request) *httpwrapper.Response {
-	logger.SdmLog.Debugln("handle Modify")
+	logger.SdmLog.Debugw("Handle Modify")
 	sdmSubsModification := request.Body.(models.SdmSubsModification)
 	ueId := request.Params["ueId"]
 	subscriptionID := request.Params["subscriptionId"]
@@ -761,7 +761,7 @@ func modifyProcedure(sdmSubsModification *models.SdmSubsModification, ueId strin
 		// Per 3GPP TS 29.504, a UDR 200 OK on a PATCH request carries a PatchResult
 		// body. A non-empty failure report means some patches were not applied.
 		if failedOps := patchFailureCount(patchResult); failedOps > 0 {
-			logger.SdmLog.Warnf("UDR modify for subscription %s returned 200 OK with %d failed patch operation(s); local cache not updated", subscriptionID, failedOps)
+			logger.SdmLog.Warnw("The UDR accepted the subscription change with failed patch operations: local cache not updated", "subscription", subscriptionID, "failed_ops", failedOps)
 			return nil, utils.ProblemDetailsSystemFailure("patch partially applied by UDR")
 		}
 		// 200 OK with a nil or empty PatchResult report means all patch operations succeeded.
@@ -771,11 +771,11 @@ func modifyProcedure(sdmSubsModification *models.SdmSubsModification, ueId strin
 		// side-effect; the HTTP response is always 204 regardless of cache state.
 		udmUe, ok := udm_context.UDM_Self().UdmUeFindBySupi(ueId)
 		if !ok {
-			logger.SdmLog.Warnf("UE context not found for %s; local subscription state not updated after successful modify", ueId)
+			logger.SdmLog.Warnw("No UE context after a successful change: local subscription state not updated", "ue", ueId)
 			return nil, nil
 		}
 		if updatedSub := udmUe.UpdateSubscriptionToNotifChange(subscriptionID, sdmSubsModification); updatedSub == nil {
-			logger.SdmLog.Warnf("subscription %s not found in local cache for %s; local state not updated after successful modify", subscriptionID, ueId)
+			logger.SdmLog.Warnw("Subscription not in the local cache after a successful change: local state not updated", "subscription", subscriptionID, "ue", ueId)
 		}
 		return nil, nil
 
@@ -816,7 +816,7 @@ func individualSmSubsDataFromResponse(sessionManagementSubscriptionData *models.
 }
 
 func HandleModifyForSharedDataRequest(request *httpwrapper.Request) *httpwrapper.Response {
-	logger.SdmLog.Debugln("handle ModifyForSharedData")
+	logger.SdmLog.Debugw("Handle ModifyForSharedData")
 	sdmSubsModification := request.Body.(models.SdmSubsModification)
 	subscriptionID := request.Params["subscriptionId"]
 	response, problemDetails := modifyForSharedDataProcedure(sdmSubsModification, subscriptionID)
@@ -846,7 +846,7 @@ func modifyForSharedDataProcedure(sdmSubsModification models.SdmSubsModification
 }
 
 func HandleGetTraceDataRequest(request *httpwrapper.Request) *httpwrapper.Response {
-	logger.SdmLog.Debugln("handle GetTraceData")
+	logger.SdmLog.Debugw("Handle GetTraceData")
 	supi := request.Params["supi"]
 	plmnID := request.Query.Get(queryPlmnID)
 	response, problemDetails := getTraceDataProcedure(supi, plmnID)
@@ -885,7 +885,7 @@ func getTraceDataProcedure(supi string, plmnID string) (
 }
 
 func HandleGetUeContextInSmfDataRequest(request *httpwrapper.Request) *httpwrapper.Response {
-	logger.SdmLog.Debugln("handle GetUeContextInSmfData")
+	logger.SdmLog.Debugw("Handle GetUeContextInSmfData")
 	supi := request.Params["supi"]
 	supportedFeatures := request.Query.Get(querySupportedFeatures)
 	response, problemDetails := getUeContextInSmfDataProcedure(supi, supportedFeatures)

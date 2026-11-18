@@ -6,7 +6,7 @@ package util
 import (
 	"testing"
 
-	"github.com/Shiva-Marshall/Tossi-libs/openapi/models"
+	"github.com/TOSSI-Foundation/Tossi-libs/openapi/models"
 )
 
 func TestSearchNFServiceUri_EmptyIpEndPointsDoesNotPanic(t *testing.T) {

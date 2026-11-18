@@ -19,9 +19,9 @@ package uecontextmanagement
 import (
 	"net/http"
 
-	"github.com/Shiva-Marshall/Tossi-libs/openapi"
-	"github.com/Shiva-Marshall/Tossi-libs/openapi/utils"
-	"github.com/Shiva-Marshall/Tossi-libs/util/httpwrapper"
+	"github.com/TOSSI-Foundation/Tossi-libs/openapi"
+	"github.com/TOSSI-Foundation/Tossi-libs/openapi/utils"
+	"github.com/TOSSI-Foundation/Tossi-libs/util/httpwrapper"
 	"github.com/gin-gonic/gin"
 	"github.com/omec-project/udm/logger"
 	"github.com/omec-project/udm/producer"
@@ -30,7 +30,7 @@ import (
 // Get /:ueId/registrations/amf-non-3gpp-access
 // retrieve the AMF registration for non-3GPP access information
 func HTTPGetNon3GppRegistration(c *gin.Context) {
-	logger.UecmLog.Infoln("Handle Get /:ueId/registrations/amf-non-3gpp-access")
+	logger.UecmLog.Infow("Request received", "route", "GET /:ueId/registrations/amf-non-3gpp-access")
 	req := httpwrapper.NewRequest(c.Request, nil)
 	req.Params["ueId"] = c.Param("ueId")
 	req.Query.Add("supported-features", c.Query("supported-features"))
@@ -39,7 +39,7 @@ func HTTPGetNon3GppRegistration(c *gin.Context) {
 
 	responseBody, err := openapi.SetBody(rsp.Body, "application/json")
 	if err != nil {
-		logger.UecmLog.Errorln(err)
+		logger.UecmLog.Errorw("Get non3 gpp registration failed", "error", err)
 		problemDetails := utils.ProblemDetailsSystemFailure(err.Error())
 		c.JSON(http.StatusInternalServerError, problemDetails)
 	} else {

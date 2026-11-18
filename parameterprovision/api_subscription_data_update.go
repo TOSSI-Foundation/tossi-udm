@@ -15,12 +15,13 @@
 package parameterprovision
 
 import (
+	tossilog "github.com/TOSSI-Foundation/Tossi-libs/util/logger"
 	"net/http"
 
-	"github.com/Shiva-Marshall/Tossi-libs/openapi"
-	"github.com/Shiva-Marshall/Tossi-libs/openapi/models"
-	"github.com/Shiva-Marshall/Tossi-libs/openapi/utils"
-	"github.com/Shiva-Marshall/Tossi-libs/util/httpwrapper"
+	"github.com/TOSSI-Foundation/Tossi-libs/openapi"
+	"github.com/TOSSI-Foundation/Tossi-libs/openapi/models"
+	"github.com/TOSSI-Foundation/Tossi-libs/openapi/utils"
+	"github.com/TOSSI-Foundation/Tossi-libs/util/httpwrapper"
 	"github.com/gin-gonic/gin"
 	"github.com/omec-project/udm/logger"
 	"github.com/omec-project/udm/producer"
@@ -34,7 +35,7 @@ func HTTPUpdate(c *gin.Context) {
 	requestBody, err := c.GetRawData()
 	if err != nil {
 		problemDetail := utils.ProblemDetailsSystemFailure(err.Error())
-		logger.PpLog.Errorf("Get Request Body error: %+v", err)
+		logger.PpLog.Errorw("Get Request Body failed", "error", err)
 		c.JSON(http.StatusInternalServerError, problemDetail)
 		return
 	}
@@ -44,7 +45,7 @@ func HTTPUpdate(c *gin.Context) {
 	if err != nil {
 		problemDetail := "[Request Body] " + err.Error()
 		rsp := utils.ProblemDetailsMalformedRequestSyntax(problemDetail)
-		logger.PpLog.Errorln(problemDetail)
+		logger.PpLog.Errorw("Update failed", "problem_detail", tossilog.Text(problemDetail))
 		c.JSON(http.StatusBadRequest, rsp)
 		return
 	}
@@ -60,7 +61,7 @@ func HTTPUpdate(c *gin.Context) {
 
 	responseBody, err := openapi.SetBody(rsp.Body, contentTypeJson)
 	if err != nil {
-		logger.PpLog.Errorln(err)
+		logger.PpLog.Errorw("Update failed", "error", err)
 		problemDetails := utils.ProblemDetailsSystemFailure(err.Error())
 		c.JSON(http.StatusInternalServerError, problemDetails)
 	} else {
