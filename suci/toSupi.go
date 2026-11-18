@@ -343,7 +343,7 @@ const (
 
 func ToSupi(suci string, suciProfiles []SuciProfile) (string, error) {
 	suciPart := strings.Split(suci, "-")
-	logger.Util3GPPLog.Infow("SuciPart", "suci_part", logger.Text(suciPart))
+	logger.Util3GPPLog.Debugw("SuciPart", "suci_part", logger.Text(suciPart))
 
 	suciPrefix := suciPart[0]
 	switch suciPrefix {
@@ -358,14 +358,14 @@ func ToSupi(suci string, suciProfiles []SuciProfile) (string, error) {
 		return "", fmt.Errorf("unknown suciPrefix [%s]", suciPrefix)
 	}
 
-	logger.Util3GPPLog.Infow("Scheme", "suci_part", suciPart[schemePlace])
+	logger.Util3GPPLog.Debugw("Scheme", "suci_part", suciPart[schemePlace])
 	scheme := suciPart[schemePlace]
 	mccMnc := suciPart[mccPlace] + suciPart[mncPlace]
 
 	supiPrefix := imsiPrefix
 	if suciPrefix == "suci" && suciPart[supiTypePlace] == typeIMSI {
 		supiPrefix = imsiPrefix
-		logger.Util3GPPLog.Infow("Supi type is IMSI")
+		logger.Util3GPPLog.Debugw("Supi type is IMSI")
 	}
 
 	if scheme == nullScheme { // NULL scheme
