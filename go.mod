@@ -3,7 +3,7 @@ module github.com/omec-project/udm
 go 1.26.0
 
 require (
-	github.com/Shiva-Marshall/Tossi-libs v0.0.0-20261022130834-3cc709c6dcf3
+	github.com/TOSSI-Foundation/Tossi-libs v0.0.0-20261022130834-3cc709c6dcf3
 	github.com/gin-gonic/gin v1.12.0
 	github.com/google/uuid v1.6.0
 	github.com/prometheus/client_golang v1.24.1
@@ -51,3 +51,5 @@ require (
 	golang.org/x/text v0.43.0 // indirect
 	google.golang.org/protobuf v1.36.12 // indirect
 )
+
+replace github.com/TOSSI-Foundation/Tossi-libs => ../../Tossi-libs

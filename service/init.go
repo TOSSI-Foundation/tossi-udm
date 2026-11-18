@@ -17,11 +17,11 @@ import (
 	"syscall"
 	"time"
 
-	openapiLogger "github.com/Shiva-Marshall/Tossi-libs/openapi/logger"
-	"github.com/Shiva-Marshall/Tossi-libs/openapi/models"
-	nrfCache "github.com/Shiva-Marshall/Tossi-libs/openapi/nrfcache"
-	"github.com/Shiva-Marshall/Tossi-libs/util/http2_util"
-	utilLogger "github.com/Shiva-Marshall/Tossi-libs/util/logger"
+	openapiLogger "github.com/TOSSI-Foundation/Tossi-libs/openapi/logger"
+	"github.com/TOSSI-Foundation/Tossi-libs/openapi/models"
+	nrfCache "github.com/TOSSI-Foundation/Tossi-libs/openapi/nrfcache"
+	"github.com/TOSSI-Foundation/Tossi-libs/util/http2_util"
+	utilLogger "github.com/TOSSI-Foundation/Tossi-libs/util/logger"
 	"github.com/omec-project/udm/consumer"
 	udmContext "github.com/omec-project/udm/context"
 	"github.com/omec-project/udm/eventexposure"
@@ -70,7 +70,7 @@ func (udm *UDM) Initialize(c *cli.Command) error {
 
 	absPath, err := filepath.Abs(config.cfg)
 	if err != nil {
-		logger.CfgLog.Errorln(err)
+		logger.CfgLog.Errorw("Initialize failed", "error", err)
 		return err
 	}
 
@@ -91,7 +91,7 @@ func (udm *UDM) Initialize(c *cli.Command) error {
 func (udm *UDM) setLogLevel() {
 	cfgLogger := factory.UdmConfig.Logger
 	if cfgLogger == nil {
-		logger.InitLog.Warnln("UDM config without log level setting")
+		logger.InitLog.Warnw("No log level in the configuration: using the default")
 		return
 	}
 
@@ -106,9 +106,9 @@ func (udm *UDM) Start() {
 	sbi := configuration.Sbi
 	serviceName := configuration.ServiceList
 
-	logger.InitLog.Infof("UDM Config Info: Version[%s] Description[%s]", config.Info.Version, config.Info.Description)
+	logger.InitLog.Infow("UDM Config Info Description", "version", config.Info.Version, "description", config.Info.Description)
 
-	logger.InitLog.Infoln("server started")
+	logger.InitLog.Infow("Starting the NF services")
 
 	router := utilLogger.NewGinWithZap(logger.GinLog)
 
@@ -128,7 +128,7 @@ func (udm *UDM) Start() {
 
 	addr := fmt.Sprintf("%s:%d", self.BindingIPv4, self.SBIPort)
 	if self.EnableNrfCaching {
-		logger.InitLog.Infoln("enable NRF caching feature")
+		logger.InitLog.Infow("NRF discovery cache on")
 		nrfCache.InitNrfCaching(self.NrfCacheEvictionInterval*time.Second, consumer.SendNfDiscoveryToNrf)
 	}
 
@@ -140,6 +140,10 @@ func (udm *UDM) Start() {
 		defer wg.Done()
 		polling.StartPollingService(ctx, factory.UdmConfig.Configuration.WebuiUri, plmnConfigChan)
 	}()
+	if factory.UdmConfig.Configuration.EnableNfLoadReport {
+		cpus := nfregistration.EnableLoadReport(factory.UdmConfig.Configuration.NfLoadCpus)
+		logger.InitLog.Infow("NF load is reported in the NRF heartbeat, as a percentage of the CPUs", "cpus", cpus)
+	}
 	go func() {
 		defer wg.Done()
 		nfregistration.StartNfRegistrationService(ctx, plmnConfigChan)
@@ -156,12 +160,12 @@ func (udm *UDM) Start() {
 	sslLog := filepath.Dir(factory.UdmConfig.CfgLocation) + "/sslkey.log"
 	server, err := http2_util.NewServer(addr, sslLog, router)
 	if server == nil {
-		logger.InitLog.Errorf("initialize HTTP server failed: %+v", err)
+		logger.InitLog.Errorw("Initialize HTTP server failed", "error", err)
 		return
 	}
 
 	if err != nil {
-		logger.InitLog.Warnf("initialize HTTP server: +%v", err)
+		logger.InitLog.Warnw("SBI server could not be set up", "error", err)
 	}
 
 	serverScheme := factory.UdmConfig.Configuration.Sbi.Scheme
@@ -171,19 +175,19 @@ func (udm *UDM) Start() {
 	case "https":
 		err = server.ListenAndServeTLS(sbi.Tls.Pem, sbi.Tls.Key)
 	default:
-		logger.InitLog.Fatalf("HTTP server setup failed: invalid server scheme %+v", serverScheme)
+		logger.InitLog.Fatalw("HTTP server setup failed: invalid server scheme", "server_scheme", utilLogger.Text(serverScheme))
 		return
 	}
 
 	if err != nil {
-		logger.InitLog.Fatalf("HTTP server setup failed: %+v", err)
+		logger.InitLog.Fatalw("HTTP server setup failed", "error", err)
 	}
 }
 
 func (udm *UDM) Terminate(cancelServices context.CancelFunc, wg *sync.WaitGroup) {
-	logger.InitLog.Infof("terminating UDM")
+	logger.InitLog.Infow("TossiCore UDM stopping")
 	cancelServices()
 	nfregistration.DeregisterNF()
 	wg.Wait()
-	logger.InitLog.Infoln("UDM terminated")
+	logger.InitLog.Infow("TossiCore UDM stopped")
 }

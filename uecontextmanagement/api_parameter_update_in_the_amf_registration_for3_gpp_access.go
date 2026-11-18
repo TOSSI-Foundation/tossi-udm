@@ -14,12 +14,13 @@
 package uecontextmanagement
 
 import (
+	tossilog "github.com/TOSSI-Foundation/Tossi-libs/util/logger"
 	"net/http"
 
-	"github.com/Shiva-Marshall/Tossi-libs/openapi"
-	"github.com/Shiva-Marshall/Tossi-libs/openapi/models"
-	"github.com/Shiva-Marshall/Tossi-libs/openapi/utils"
-	"github.com/Shiva-Marshall/Tossi-libs/util/httpwrapper"
+	"github.com/TOSSI-Foundation/Tossi-libs/openapi"
+	"github.com/TOSSI-Foundation/Tossi-libs/openapi/models"
+	"github.com/TOSSI-Foundation/Tossi-libs/openapi/utils"
+	"github.com/TOSSI-Foundation/Tossi-libs/util/httpwrapper"
 	"github.com/gin-gonic/gin"
 	"github.com/omec-project/udm/logger"
 	"github.com/omec-project/udm/producer"
@@ -28,14 +29,14 @@ import (
 // Patch /:ueId/registrations/amf-3gpp-access
 // Update a parameter in the AMF registration for 3GPP access
 func HTTPUpdate3GppRegistration(c *gin.Context) {
-	logger.UecmLog.Infoln("Handle Patch /:ueId/registrations/amf-3gpp-access")
+	logger.UecmLog.Infow("Request received", "route", "PATCH /:ueId/registrations/amf-3gpp-access")
 	var amf3GppAccessRegistrationModification models.Amf3GppAccessRegistrationModification
 
 	// step 1: retrieve http request body
 	requestBody, err := c.GetRawData()
 	if err != nil {
 		problemDetail := utils.ProblemDetailsSystemFailure(err.Error())
-		logger.UecmLog.Errorf("Get Request Body error: %+v", err)
+		logger.UecmLog.Errorw("Get Request Body failed", "error", err)
 		c.JSON(http.StatusInternalServerError, problemDetail)
 		return
 	}
@@ -45,7 +46,7 @@ func HTTPUpdate3GppRegistration(c *gin.Context) {
 	if err != nil {
 		problemDetail := "[Request Body] " + err.Error()
 		rsp := utils.ProblemDetailsMalformedRequestSyntax(problemDetail)
-		logger.UecmLog.Errorln(problemDetail)
+		logger.UecmLog.Errorw("Update3 gpp registration failed", "problem_detail", tossilog.Text(problemDetail))
 		c.JSON(http.StatusBadRequest, rsp)
 		return
 	}
@@ -61,7 +62,7 @@ func HTTPUpdate3GppRegistration(c *gin.Context) {
 
 	responseBody, err := openapi.SetBody(rsp.Body, contentTypeJson)
 	if err != nil {
-		logger.UecmLog.Errorln(err)
+		logger.UecmLog.Errorw("Update3 gpp registration failed", "error", err)
 		problemDetails := utils.ProblemDetailsSystemFailure(err.Error())
 		c.JSON(http.StatusInternalServerError, problemDetails)
 	} else {

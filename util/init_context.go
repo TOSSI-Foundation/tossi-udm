@@ -8,10 +8,11 @@
 package util
 
 import (
+	tossilog "github.com/TOSSI-Foundation/Tossi-libs/util/logger"
 	"os"
 	"time"
 
-	"github.com/Shiva-Marshall/Tossi-libs/openapi/models"
+	"github.com/TOSSI-Foundation/Tossi-libs/openapi/models"
 	"github.com/google/uuid"
 	"github.com/omec-project/udm/context"
 	"github.com/omec-project/udm/factory"
@@ -22,7 +23,7 @@ import (
 // InitUDMContext initializes the UDM context with configuration data.
 func InitUDMContext(udmContext *context.UDMContext) {
 	config := factory.UdmConfig
-	logger.UtilLog.Info("udmconfig Info: Version[", config.Info.Version, "] Description[", config.Info.Description, "]")
+	logger.UtilLog.Infow("Udmconfig Info: Version Description", "version", tossilog.Text(config.Info.Version), "description", tossilog.Text(config.Info.Description))
 	configuration := config.Configuration
 	udmContext.NfId = uuid.New().String()
 	if configuration.UdmName != "" {
@@ -65,13 +66,13 @@ func initSbiSettings(udmContext *context.UDMContext, sbi *factory.Sbi) {
 	// Handle Binding IPv4 logic: Check ENV first, then config, then default
 	udmContext.BindingIPv4 = os.Getenv(sbi.BindingIPv4)
 	if udmContext.BindingIPv4 != "" {
-		logger.UtilLog.Info("Parsing ServerIPv4 address from ENV Variable.")
+		logger.UtilLog.Infow("Parsing ServerIPv4 address from ENV Variable")
 		return
 	}
 
 	udmContext.BindingIPv4 = sbi.BindingIPv4
 	if udmContext.BindingIPv4 == "" {
-		logger.UtilLog.Warn("Error parsing ServerIPv4 address as string. Using the 0.0.0.0 address as default.")
+		logger.UtilLog.Warnw("Error parsing ServerIPv4 address as string. Using the 0.0.0.0 address as default")
 		udmContext.BindingIPv4 = "0.0.0.0"
 	}
 }

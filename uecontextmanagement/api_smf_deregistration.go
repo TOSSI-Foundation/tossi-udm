@@ -19,9 +19,9 @@ package uecontextmanagement
 import (
 	"net/http"
 
-	"github.com/Shiva-Marshall/Tossi-libs/openapi"
-	"github.com/Shiva-Marshall/Tossi-libs/openapi/utils"
-	"github.com/Shiva-Marshall/Tossi-libs/util/httpwrapper"
+	"github.com/TOSSI-Foundation/Tossi-libs/openapi"
+	"github.com/TOSSI-Foundation/Tossi-libs/openapi/utils"
+	"github.com/TOSSI-Foundation/Tossi-libs/util/httpwrapper"
 	"github.com/gin-gonic/gin"
 	"github.com/omec-project/udm/logger"
 	"github.com/omec-project/udm/producer"
@@ -30,7 +30,7 @@ import (
 // Delete /:ueId/registrations/smf-registrations/:pduSessionId
 // delete an SMF registration
 func HTTPSmfDeregistration(c *gin.Context) {
-	logger.UecmLog.Infoln("Handle Delete /:ueId/registrations/smf-registrations/:pduSessionId")
+	logger.UecmLog.Infow("Request received", "route", "DELETE /:ueId/registrations/smf-registrations/:pduSessionId")
 	req := httpwrapper.NewRequest(c.Request, nil)
 	req.Params["ueId"] = c.Params.ByName("ueId")
 	req.Params["pduSessionId"] = c.Params.ByName("pduSessionId")
@@ -43,7 +43,7 @@ func HTTPSmfDeregistration(c *gin.Context) {
 
 	responseBody, err := openapi.SetBody(rsp.Body, "application/json")
 	if err != nil {
-		logger.UecmLog.Errorln(err)
+		logger.UecmLog.Errorw("SMF deregistration failed", "error", err)
 		problemDetails := utils.ProblemDetailsSystemFailure(err.Error())
 		c.JSON(http.StatusInternalServerError, problemDetails)
 	} else {

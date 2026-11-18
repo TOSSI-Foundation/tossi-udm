@@ -10,11 +10,12 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	tossilog "github.com/TOSSI-Foundation/Tossi-libs/util/logger"
 	"net/http"
 	"time"
 
-	"github.com/Shiva-Marshall/Tossi-libs/openapi/models"
-	"github.com/Shiva-Marshall/Tossi-libs/openapi/utils"
+	"github.com/TOSSI-Foundation/Tossi-libs/openapi/models"
+	"github.com/TOSSI-Foundation/Tossi-libs/openapi/utils"
 	udm_context "github.com/omec-project/udm/context"
 	"github.com/omec-project/udm/logger"
 )
@@ -49,13 +50,13 @@ func DataChangeNotificationProcedure(notifyItems []models.NotifyItem, supi strin
 		httpResponse, err := postJSONCallback(context.TODO(), subscriptionDataSubscription.GetOriginalCallbackReference(), dataChangeNotification)
 		if err != nil {
 			problemDetails = utils.ProblemDetailsWithCause("callback notification failed", http.StatusBadGateway, err.Error(), utils.CauseNotificationError)
-			logger.HttpLog.Error(err.Error())
+			logger.HttpLog.Errorw("Data change notification procedure failed", "error", err)
 			if httpResponse == nil {
 				problemDetails.SetStatus(http.StatusBadGateway)
 			} else {
 				if httpResponse.Body != nil {
 					if rspCloseErr := httpResponse.Body.Close(); rspCloseErr != nil {
-						logger.HttpLog.Errorf("OnDataChangeNotification response body cannot close: %+v", rspCloseErr)
+						logger.HttpLog.Errorw("OnDataChangeNotification response body cannot close", "error", rspCloseErr)
 					}
 				}
 				problemDetails.SetStatus(int32(httpResponse.StatusCode))
@@ -64,12 +65,12 @@ func DataChangeNotificationProcedure(notifyItems []models.NotifyItem, supi strin
 		}
 		if httpResponse != nil && httpResponse.Body != nil {
 			if rspCloseErr := httpResponse.Body.Close(); rspCloseErr != nil {
-				logger.HttpLog.Errorf("OnDataChangeNotification response body cannot close: %+v", rspCloseErr)
+				logger.HttpLog.Errorw("OnDataChangeNotification response body cannot close", "error", rspCloseErr)
 			}
 		}
 		if httpResponse != nil && (httpResponse.StatusCode < http.StatusOK || httpResponse.StatusCode >= http.StatusMultipleChoices) {
 			problemDetails = utils.ProblemDetailsWithCause("callback notification failed", httpResponse.StatusCode, fmt.Sprintf("unexpected callback response status %s", httpResponse.Status), utils.CauseNotificationError)
-			logger.HttpLog.Errorln(problemDetails.GetDetail())
+			logger.HttpLog.Errorw("Data change notification procedure failed", "detail", tossilog.Text(problemDetails.GetDetail()))
 		}
 	}
 
@@ -82,14 +83,14 @@ func SendOnDeregistrationNotification3gpp(onDeregistrationNotificationUrl string
 	httpResponse, err := postJSONCallback(context.TODO(), onDeregistrationNotificationUrl, deregistData)
 	if err != nil {
 		problemDetails := utils.ProblemDetailsWithCause("Deregistration notification error", http.StatusInternalServerError, err.Error(), utils.CauseDeregistrationNotificationError)
-		logger.HttpLog.Errorln(err.Error())
+		logger.HttpLog.Errorw("Send on deregistration notification3gpp failed", "error", err)
 		if httpResponse == nil {
 			problemDetails.SetStatus(http.StatusInternalServerError)
 			return problemDetails
 		}
 		if httpResponse.Body != nil {
 			if rspCloseErr := httpResponse.Body.Close(); rspCloseErr != nil {
-				logger.HttpLog.Errorf("DeregistrationNotify response body cannot close: %+v", rspCloseErr)
+				logger.HttpLog.Errorw("DeregistrationNotify response body cannot close", "error", rspCloseErr)
 			}
 		}
 		problemDetails.SetStatus(int32(httpResponse.StatusCode))
@@ -98,13 +99,13 @@ func SendOnDeregistrationNotification3gpp(onDeregistrationNotificationUrl string
 	defer func() {
 		if httpResponse != nil && httpResponse.Body != nil {
 			if rspCloseErr := httpResponse.Body.Close(); rspCloseErr != nil {
-				logger.HttpLog.Errorf("DeregistrationNotify response body cannot close: %+v", rspCloseErr)
+				logger.HttpLog.Errorw("DeregistrationNotify response body cannot close", "error", rspCloseErr)
 			}
 		}
 	}()
 	if httpResponse.StatusCode < http.StatusOK || httpResponse.StatusCode >= http.StatusMultipleChoices {
 		problemDetails := utils.ProblemDetailsWithCause("Deregistration notification error", httpResponse.StatusCode, fmt.Sprintf("unexpected callback response status %s", httpResponse.Status), utils.CauseDeregistrationNotificationError)
-		logger.HttpLog.Errorln(problemDetails.GetDetail())
+		logger.HttpLog.Errorw("Send on deregistration notification3gpp failed", "detail", tossilog.Text(problemDetails.GetDetail()))
 		return problemDetails
 	}
 
@@ -117,14 +118,14 @@ func SendOnDeregistrationNotificationNon3gpp(onDeregistrationNotificationUrl str
 	httpResponse, err := postJSONCallback(context.TODO(), onDeregistrationNotificationUrl, deregistData)
 	if err != nil {
 		problemDetails := utils.ProblemDetailsWithCause("Deregistration notification error", http.StatusInternalServerError, err.Error(), utils.CauseDeregistrationNotificationError)
-		logger.HttpLog.Errorln(err.Error())
+		logger.HttpLog.Errorw("Send on deregistration notification non3gpp failed", "error", err)
 		if httpResponse == nil {
 			problemDetails.SetStatus(http.StatusInternalServerError)
 			return problemDetails
 		}
 		if httpResponse.Body != nil {
 			if rspCloseErr := httpResponse.Body.Close(); rspCloseErr != nil {
-				logger.HttpLog.Errorf("DeregistrationNotify response body cannot close: %+v", rspCloseErr)
+				logger.HttpLog.Errorw("DeregistrationNotify response body cannot close", "error", rspCloseErr)
 			}
 		}
 		problemDetails.SetStatus(int32(httpResponse.StatusCode))
@@ -133,13 +134,13 @@ func SendOnDeregistrationNotificationNon3gpp(onDeregistrationNotificationUrl str
 	defer func() {
 		if httpResponse != nil && httpResponse.Body != nil {
 			if rspCloseErr := httpResponse.Body.Close(); rspCloseErr != nil {
-				logger.HttpLog.Errorf("DeregistrationNotify response body cannot close: %+v", rspCloseErr)
+				logger.HttpLog.Errorw("DeregistrationNotify response body cannot close", "error", rspCloseErr)
 			}
 		}
 	}()
 	if httpResponse.StatusCode < http.StatusOK || httpResponse.StatusCode >= http.StatusMultipleChoices {
 		problemDetails := utils.ProblemDetailsWithCause("Deregistration notification error", httpResponse.StatusCode, fmt.Sprintf("unexpected callback response status %s", httpResponse.Status), utils.CauseDeregistrationNotificationError)
-		logger.HttpLog.Errorln(problemDetails.GetDetail())
+		logger.HttpLog.Errorw("Send on deregistration notification non3gpp failed", "detail", tossilog.Text(problemDetails.GetDetail()))
 		return problemDetails
 	}
 

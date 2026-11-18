@@ -9,14 +9,14 @@ import (
 	"context"
 	"net/http"
 
-	"github.com/Shiva-Marshall/Tossi-libs/openapi/models"
-	"github.com/Shiva-Marshall/Tossi-libs/openapi/utils"
-	"github.com/Shiva-Marshall/Tossi-libs/util/httpwrapper"
+	"github.com/TOSSI-Foundation/Tossi-libs/openapi/models"
+	"github.com/TOSSI-Foundation/Tossi-libs/openapi/utils"
+	"github.com/TOSSI-Foundation/Tossi-libs/util/httpwrapper"
 	"github.com/omec-project/udm/logger"
 )
 
 func HandleUpdateRequest(request *httpwrapper.Request) *httpwrapper.Response {
-	logger.PpLog.Infoln("handle UpdateRequest")
+	logger.PpLog.Infow("Parameter provisioning update received")
 	updateRequest := request.Body.([]models.PatchItem)
 	gpsi := request.Params["gpsi"]
 	problemDetails := UpdateProcedure(updateRequest, gpsi)
@@ -40,7 +40,7 @@ func UpdateProcedure(updateRequest []models.PatchItem, gpsi string) (problemDeta
 		if res != nil {
 			defer func() {
 				if rspCloseErr := res.Body.Close(); rspCloseErr != nil {
-					logger.PpLog.Errorf("ModifyPpData response body cannot close: %+v", rspCloseErr)
+					logger.PpLog.Errorw("ModifyPpData response body cannot close", "error", rspCloseErr)
 				}
 			}()
 		}
@@ -49,7 +49,7 @@ func UpdateProcedure(updateRequest []models.PatchItem, gpsi string) (problemDeta
 	if res != nil {
 		defer func() {
 			if rspCloseErr := res.Body.Close(); rspCloseErr != nil {
-				logger.PpLog.Errorf("ModifyPpData response body cannot close: %+v", rspCloseErr)
+				logger.PpLog.Errorw("ModifyPpData response body cannot close", "error", rspCloseErr)
 			}
 		}()
 	}
