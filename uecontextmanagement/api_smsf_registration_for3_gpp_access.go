@@ -18,7 +18,7 @@ package uecontextmanagement
 import (
 	tossilog "github.com/TOSSI-Foundation/Tossi-libs/util/logger"
 	"github.com/gin-gonic/gin"
-	"github.com/omec-project/udm/logger"
+	"github.com/TOSSI-Foundation/tossi-udm/logger"
 )
 
 // Put /:ueId/registrations/smsf-3gpp-access

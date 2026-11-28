@@ -18,7 +18,7 @@ package ueauthentication
 import (
 	tossilog "github.com/TOSSI-Foundation/Tossi-libs/util/logger"
 	"github.com/gin-gonic/gin"
-	"github.com/omec-project/udm/logger"
+	"github.com/TOSSI-Foundation/tossi-udm/logger"
 )
 
 // Post /:supi/gba-security-information/generate-av

@@ -16,8 +16,8 @@ import (
 
 	"github.com/TOSSI-Foundation/Tossi-libs/openapi/models"
 	"github.com/TOSSI-Foundation/Tossi-libs/openapi/utils"
-	udm_context "github.com/omec-project/udm/context"
-	"github.com/omec-project/udm/logger"
+	udm_context "github.com/TOSSI-Foundation/tossi-udm/context"
+	"github.com/TOSSI-Foundation/tossi-udm/logger"
 )
 
 var callbackHTTPClient = &http.Client{Timeout: 10 * time.Second}

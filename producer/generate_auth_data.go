@@ -22,10 +22,10 @@ import (
 	"github.com/TOSSI-Foundation/Tossi-libs/util/httpwrapper"
 	"github.com/TOSSI-Foundation/Tossi-libs/util/milenage"
 	"github.com/TOSSI-Foundation/Tossi-libs/util/ueauth"
-	udm_context "github.com/omec-project/udm/context"
-	"github.com/omec-project/udm/logger"
-	stats "github.com/omec-project/udm/metrics"
-	"github.com/omec-project/udm/suci"
+	udm_context "github.com/TOSSI-Foundation/tossi-udm/context"
+	"github.com/TOSSI-Foundation/tossi-udm/logger"
+	stats "github.com/TOSSI-Foundation/tossi-udm/metrics"
+	"github.com/TOSSI-Foundation/tossi-udm/suci"
 )
 
 const (

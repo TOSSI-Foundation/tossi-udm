@@ -23,7 +23,7 @@ import (
 	"github.com/TOSSI-Foundation/Tossi-libs/openapi/utils"
 	utilLogger "github.com/TOSSI-Foundation/Tossi-libs/util/logger"
 	"github.com/gin-gonic/gin"
-	"github.com/omec-project/udm/logger"
+	"github.com/TOSSI-Foundation/tossi-udm/logger"
 )
 
 const (

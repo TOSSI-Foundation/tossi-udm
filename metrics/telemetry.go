@@ -10,7 +10,7 @@ package metrics
 import (
 	"net/http"
 
-	"github.com/omec-project/udm/logger"
+	"github.com/TOSSI-Foundation/tossi-udm/logger"
 	"github.com/prometheus/client_golang/prometheus"
 	"github.com/prometheus/client_golang/prometheus/promhttp"
 )

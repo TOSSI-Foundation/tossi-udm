@@ -1,4 +1,4 @@
-module github.com/omec-project/udm
+module github.com/TOSSI-Foundation/tossi-udm
 
 go 1.26.0
 

@@ -14,10 +14,10 @@ import (
 	nrfCache "github.com/TOSSI-Foundation/Tossi-libs/openapi/nrfcache"
 	"github.com/TOSSI-Foundation/Tossi-libs/openapi/utils"
 	"github.com/TOSSI-Foundation/Tossi-libs/util/httpwrapper"
-	"github.com/omec-project/udm/consumer"
-	udmContext "github.com/omec-project/udm/context"
-	"github.com/omec-project/udm/logger"
-	"github.com/omec-project/udm/producer/callback"
+	"github.com/TOSSI-Foundation/tossi-udm/consumer"
+	udmContext "github.com/TOSSI-Foundation/tossi-udm/context"
+	"github.com/TOSSI-Foundation/tossi-udm/logger"
+	"github.com/TOSSI-Foundation/tossi-udm/producer/callback"
 )
 
 var (
