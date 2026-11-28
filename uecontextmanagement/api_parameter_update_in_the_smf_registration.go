@@ -18,7 +18,7 @@ package uecontextmanagement
 import (
 	tossilog "github.com/TOSSI-Foundation/Tossi-libs/util/logger"
 	"github.com/gin-gonic/gin"
-	"github.com/omec-project/udm/logger"
+	"github.com/TOSSI-Foundation/tossi-udm/logger"
 )
 
 // Patch /:ueId/registrations/smf-registrations/:pduSessionId

@@ -18,7 +18,7 @@ package uecontextmanagement
 import (
 	tossilog "github.com/TOSSI-Foundation/Tossi-libs/util/logger"
 	"github.com/gin-gonic/gin"
-	"github.com/omec-project/udm/logger"
+	"github.com/TOSSI-Foundation/tossi-udm/logger"
 )
 
 // Post /:ueId/registrations/send-routing-info-sm

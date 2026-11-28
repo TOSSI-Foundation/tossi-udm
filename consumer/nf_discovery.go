@@ -14,9 +14,9 @@ import (
 	"github.com/TOSSI-Foundation/Tossi-libs/openapi/Nnrf_NFDiscovery"
 	"github.com/TOSSI-Foundation/Tossi-libs/openapi/models"
 	nrfCache "github.com/TOSSI-Foundation/Tossi-libs/openapi/nrfcache"
-	udmContext "github.com/omec-project/udm/context"
-	"github.com/omec-project/udm/logger"
-	"github.com/omec-project/udm/util"
+	udmContext "github.com/TOSSI-Foundation/tossi-udm/context"
+	"github.com/TOSSI-Foundation/tossi-udm/logger"
+	"github.com/TOSSI-Foundation/tossi-udm/util"
 )
 
 const (

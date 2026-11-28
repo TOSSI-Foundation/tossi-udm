@@ -10,9 +10,9 @@ import (
 	"os"
 
 	tossilog "github.com/TOSSI-Foundation/Tossi-libs/util/logger"
-	udmContext "github.com/omec-project/udm/context"
-	"github.com/omec-project/udm/logger"
-	"github.com/omec-project/udm/service"
+	udmContext "github.com/TOSSI-Foundation/tossi-udm/context"
+	"github.com/TOSSI-Foundation/tossi-udm/logger"
+	"github.com/TOSSI-Foundation/tossi-udm/service"
 	"github.com/urfave/cli/v3"
 )
 

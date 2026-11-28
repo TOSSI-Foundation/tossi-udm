@@ -20,11 +20,11 @@ import (
 	"github.com/TOSSI-Foundation/Tossi-libs/openapi/Nnrf_NFDiscovery"
 	"github.com/TOSSI-Foundation/Tossi-libs/openapi/models"
 	"github.com/TOSSI-Foundation/Tossi-libs/openapi/utils"
-	"github.com/omec-project/udm/consumer"
-	udmContext "github.com/omec-project/udm/context"
-	"github.com/omec-project/udm/factory"
-	"github.com/omec-project/udm/producer"
-	"github.com/omec-project/udm/service"
+	"github.com/TOSSI-Foundation/tossi-udm/consumer"
+	udmContext "github.com/TOSSI-Foundation/tossi-udm/context"
+	"github.com/TOSSI-Foundation/tossi-udm/factory"
+	"github.com/TOSSI-Foundation/tossi-udm/producer"
+	"github.com/TOSSI-Foundation/tossi-udm/service"
 )
 
 const httpProto10 = "HTTP/1.0"
