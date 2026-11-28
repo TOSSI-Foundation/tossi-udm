@@ -16,8 +16,8 @@ import (
 	"github.com/TOSSI-Foundation/Tossi-libs/openapi/utils"
 	"github.com/TOSSI-Foundation/Tossi-libs/util/httpwrapper"
 	"github.com/gin-gonic/gin"
-	"github.com/omec-project/udm/logger"
-	"github.com/omec-project/udm/producer"
+	"github.com/TOSSI-Foundation/tossi-udm/logger"
+	"github.com/TOSSI-Foundation/tossi-udm/producer"
 )
 
 func HTTPNfSubscriptionStatusNotify(c *gin.Context) {

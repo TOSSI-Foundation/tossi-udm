@@ -11,8 +11,8 @@ import (
 	"testing"
 
 	"github.com/TOSSI-Foundation/Tossi-libs/openapi/models"
-	udmContext "github.com/omec-project/udm/context"
-	"github.com/omec-project/udm/factory"
+	udmContext "github.com/TOSSI-Foundation/tossi-udm/context"
+	"github.com/TOSSI-Foundation/tossi-udm/factory"
 )
 
 func Test_nf_id_updated_and_nrf_url_is_not_overwritten_when_registering(t *testing.T) {

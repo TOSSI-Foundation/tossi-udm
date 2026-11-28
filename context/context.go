@@ -19,8 +19,8 @@ import (
 	"github.com/TOSSI-Foundation/Tossi-libs/openapi/Nnrf_NFDiscovery"
 	"github.com/TOSSI-Foundation/Tossi-libs/openapi/models"
 	"github.com/TOSSI-Foundation/Tossi-libs/util/idgenerator"
-	"github.com/omec-project/udm/logger"
-	"github.com/omec-project/udm/suci"
+	"github.com/TOSSI-Foundation/tossi-udm/logger"
+	"github.com/TOSSI-Foundation/tossi-udm/suci"
 )
 
 var udmContext UDMContext

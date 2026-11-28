@@ -14,7 +14,7 @@ import (
 	"net/url"
 	"os"
 
-	"github.com/omec-project/udm/logger"
+	"github.com/TOSSI-Foundation/tossi-udm/logger"
 	"go.yaml.in/yaml/v4"
 )
 

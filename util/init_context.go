@@ -14,10 +14,10 @@ import (
 
 	"github.com/TOSSI-Foundation/Tossi-libs/openapi/models"
 	"github.com/google/uuid"
-	"github.com/omec-project/udm/context"
-	"github.com/omec-project/udm/factory"
-	"github.com/omec-project/udm/logger"
-	"github.com/omec-project/udm/suci"
+	"github.com/TOSSI-Foundation/tossi-udm/context"
+	"github.com/TOSSI-Foundation/tossi-udm/factory"
+	"github.com/TOSSI-Foundation/tossi-udm/logger"
+	"github.com/TOSSI-Foundation/tossi-udm/suci"
 )
 
 // InitUDMContext initializes the UDM context with configuration data.

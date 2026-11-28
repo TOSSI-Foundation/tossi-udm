@@ -17,9 +17,9 @@ import (
 	"github.com/TOSSI-Foundation/Tossi-libs/openapi/models"
 	"github.com/TOSSI-Foundation/Tossi-libs/openapi/utils"
 	"github.com/TOSSI-Foundation/Tossi-libs/util/httpwrapper"
-	udm_context "github.com/omec-project/udm/context"
-	"github.com/omec-project/udm/logger"
-	stats "github.com/omec-project/udm/metrics"
+	udm_context "github.com/TOSSI-Foundation/tossi-udm/context"
+	"github.com/TOSSI-Foundation/tossi-udm/logger"
+	stats "github.com/TOSSI-Foundation/tossi-udm/metrics"
 	"go.uber.org/zap"
 )
 
