@@ -1,6 +1,5 @@
 // SPDX-FileCopyrightText: 2025 Intel Corporation
 // Copyright 2019 free5GC.org
-// SPDX-FileCopyrightText: 2026 TOSSI Foundation
 //
 // SPDX-License-Identifier: Apache-2.0
 //
