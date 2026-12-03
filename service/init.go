@@ -3,6 +3,8 @@
 // Copyright 2021 Open Networking Foundation <info@opennetworking.org>
 // SPDX-FileCopyrightText: 2024 Canonical Ltd.
 // Copyright 2022 Intel Corporation
+// SPDX-FileCopyrightText: 2026 coRAN LABS Private Limited
+// SPDX-FileCopyrightText: 2026 TOSSI Foundation
 //
 
 package service
