@@ -21,9 +21,8 @@ import (
 	"strings"
 
 	"github.com/TOSSI-Foundation/Tossi-libs/openapi/utils"
-	utilLogger "github.com/TOSSI-Foundation/Tossi-libs/util/logger"
-	"github.com/gin-gonic/gin"
 	"github.com/TOSSI-Foundation/tossi-udm/logger"
+	"github.com/gin-gonic/gin"
 )
 
 const (
@@ -59,7 +58,7 @@ type routeParamAlias struct {
 
 // NewRouter returns a new router.
 func NewRouter() *gin.Engine {
-	router := utilLogger.NewGinWithZap(logger.GinLog)
+	router := logger.NewGinWithZap(logger.GinLog)
 	AddService(router)
 	return router
 }

@@ -110,7 +110,7 @@ func (udm *UDM) Start() {
 
 	logger.InitLog.Infow("Starting the NF services")
 
-	router := utilLogger.NewGinWithZap(logger.GinLog)
+	router := logger.NewGinWithZap(logger.GinLog)
 
 	eventexposure.AddService(router)
 	httpcallback.AddService(router)
