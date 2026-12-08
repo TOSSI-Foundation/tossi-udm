@@ -45,7 +45,7 @@ func aucSQN(opc, k, auts, rand []byte) ([]byte, []byte) {
 		return nil, nil
 	}
 
-	logger.UeauLog.Debugw("ConcSQNms", "conc_sq_nms", tossilog.Lazy(ConcSQNms))
+	logger.UeauLog.Debugw("Resynchronisation: concealed SQN taken from AUTS")
 
 	err = milenage.F2345(opc, k, rand, nil, nil, nil, nil, AK)
 	if err != nil {
@@ -61,8 +61,8 @@ func aucSQN(opc, k, auts, rand []byte) ([]byte, []byte) {
 		logger.UeauLog.Errorw("Milenage F1 err", "error", err)
 	}
 
-	logger.UeauLog.Debugw("SQNms")
-	logger.UeauLog.Debugw("MacS", "mac_s", tossilog.Lazy(macS))
+	logger.UeauLog.Debugw("Resynchronisation: SQN recovered")
+	logger.UeauLog.Debugw("Resynchronisation: MAC-S computed")
 	return SQNms, macS
 }
 
@@ -274,15 +274,16 @@ func GenerateAuthDataProcedure(authInfoRequest models.AuthenticationInfoRequest,
 	}
 
 	sqnStr := strictHex(authSubs.SequenceNumber.GetSqn(), 12)
-	logger.UeauLog.Debugw("SqnStr")
-	sqn, err := hex.DecodeString(sqnStr)
+	logger.UeauLog.Debugw("SQN read from the authentication subscription")
+	// Only validated here; it is decoded again below, after a possible resynchronisation.
+	_, err = hex.DecodeString(sqnStr)
 	if err != nil {
 		problemDetails = utils.ProblemDetailsWithCause("Authentication rejected", http.StatusForbidden, err.Error(), utils.CauseAuthenticationRejected)
 		logger.UeauLog.Errorw("Err", "error", err)
 		return nil, problemDetails
 	}
 
-	logger.UeauLog.Debugw("Sqn")
+	logger.UeauLog.Debugw("SQN decoded")
 
 	RAND := make([]byte, 16)
 	_, err = rand.Read(RAND)
@@ -339,9 +340,6 @@ func GenerateAuthDataProcedure(authInfoRequest models.AuthenticationInfoRequest,
 			sqnStr = strictHex(sqnStr, 12)
 		} else {
 			logger.UeauLog.Errorw("Re-Sync MAC failed", "supi", tossilog.Text(supi))
-			logger.UeauLog.Errorw("MACS", "mac_s", tossilog.Text(macS))
-			logger.UeauLog.Errorw("Auts[6]")
-			logger.UeauLog.Errorw("Sqn")
 			problemDetails = utils.ProblemDetailsWithCause("Modification rejected", http.StatusForbidden, "", utils.CauseModifyNotAllowed)
 			return nil, problemDetails
 		}
@@ -349,7 +347,7 @@ func GenerateAuthDataProcedure(authInfoRequest models.AuthenticationInfoRequest,
 
 	// increment sqn
 	bigSQN := big.NewInt(0)
-	sqn, err = hex.DecodeString(sqnStr)
+	sqn, err := hex.DecodeString(sqnStr)
 	if err != nil {
 		problemDetails = utils.ProblemDetailsWithCause("Authentication rejected", http.StatusForbidden, err.Error(), utils.CauseAuthenticationRejected)
 		logger.UeauLog.Errorw("Err", "error", err)
